@@ -1,4 +1,5 @@
-import { ymdPath } from "../../lib/filters.js";
+import fs from "node:fs";
+import { ymdPath, langOf, excerpt } from "../../lib/filters.js";
 
 // Not `d.slug ?? ...` inside the "slug" computed itself: a computed property that
 // self-references its own name confuses Eleventy's computed-dependency graph, so a
@@ -13,12 +14,21 @@ const effectiveSlug = (d) =>
     .trim()
     .replace(/\s+/g, "-");
 
+const source = (d) => fs.readFileSync(d.page.inputPath, "utf8");
+const body = (d) =>
+  source(d)
+    .replace(/^---[\s\S]*?\n---/, "")
+    .replace(/<div class="fd-block-file">[\s\S]*?<\/div>/g, "");
+
 export default {
   layout: "post.njk",
   wrapperClass: "content-wrapper post-content single-content cf",
   articleClass: "content cf",
+  ogType: "article",
   eleventyComputed: {
     pageTitle: (d) => `${d.title} – 复旦大学北加州校友会`,
+    lang: (d) => langOf(source(d)),
+    description: (d) => excerpt(body(d)),
     permalink: (d) => `/${ymdPath(d.page.date)}/${effectiveSlug(d)}/`,
   },
 };
