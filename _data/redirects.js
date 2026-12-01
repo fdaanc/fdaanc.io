@@ -156,4 +156,6 @@ export default [
     from: "/2011/09/13/中国海外人才招聘会/2011中国海外人才招聘大会/",
     to: "/2011/09/13/中国海外人才招聘会/",
   },
+  { from: "/fdaanc-by-law/", to: "/bylaw/" },
+  { from: "/about/fdaanc-by-law/", to: "/bylaw/" },
 ];

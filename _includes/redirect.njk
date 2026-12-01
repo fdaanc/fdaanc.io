@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    {%- if to == "/" %}
+    <meta name="robots" content="noindex" />
+    {%- endif %}
+    <link rel="canonical" href="{{ site.url }}{{ to | url_encode_path }}" />
+    <meta http-equiv="refresh" content="0; url={{ to }}" />
+  </head>
+  <body>
+    <a href="{{ to }}">{{ to }}</a>
+  </body>
+</html>

@@ -1,30 +1,63 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>{{ (pageTitle or title) | stripTags }}</title>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-		<link rel="stylesheet" href="/assets/css/blocks.css" />
-		<link rel="stylesheet" href="/assets/css/theme.css" />
-		<link rel="stylesheet" href="/assets/css/fonts.css" />
-		<link rel="stylesheet" href="/assets/css/theme-blue.css" />
-		<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-		<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}" />
-		<link rel="icon" href="/assets/img/logo-32x32.png" sizes="32x32" />
-		<link rel="icon" href="/assets/img/logo-192x192.png" sizes="192x192" />
-		<link rel="apple-touch-icon" href="/assets/img/logo-180x180.png" />
-		<meta name="msapplication-TileImage" content="/assets/img/logo-270x270.png" />
-	</head>
-	<body lang="en-US" class="cols-2">
-{% include "header.njk" %}
-	<section class="{{ wrapperClass or 'content-wrapper cf' }}">
-		<article class="{{ articleClass or 'content cf' }}">
-{{ content | safe }}
-		</article>
-{% include "sidebar.njk" %}
-	</section>
-	<section class="clear"></section>
-{% include "footer.njk" %}
-	<script src="/assets/js/nav.js"></script>
-	</body>
+<html lang="{{ lang or 'zh-Hans' }}">
+  <head>
+    <title>{{ (pageTitle or title) | stripTags }}</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/assets/css/blocks.css" />
+    <link rel="stylesheet" href="/assets/css/theme.css" />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/theme-blue.css" />
+    <meta name="description" content="{{ description or site.description }}" />
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:type" content="{{ ogType or 'website' }}" />
+    <meta
+      property="og:title"
+      content="{{ (pageTitle or title) | stripTags }}"
+    />
+    <meta
+      property="og:description"
+      content="{{ description or site.description }}"
+    />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:image" content="{{ site.url }}/assets/img/logo.png" />
+    <meta
+      property="og:locale"
+      content="{{ 'en_US' if lang == 'en' else 'zh_CN' }}"
+    />
+    <meta name="twitter:card" content="summary" />
+    {%- if pagination and pagination.pageNumber > 0 %}
+    <meta name="robots" content="noindex,follow" />
+    {%- endif %} {%- if isHome and not pagination.pageNumber %}
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Organization","name":{{ site.title | dump | safe }},"alternateName":["Fudan Alumni Association of Northern California","FDAANC"],"url":{{ site.url | dump | safe }},"logo":"{{ site.url }}/assets/img/logo.png","email":{{ site.contact_email | dump | safe }},"sameAs":[{% for s in site.subscribe %}{{ s.url | dump | safe }}{% if not loop.last %},{% endif %}{% endfor %}]}
+    </script>
+    {%- endif %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      href="/feed.xml"
+      title="{{ site.title }}"
+    />
+    <link rel="icon" href="/assets/img/logo-32x32.png" sizes="32x32" />
+    <link rel="icon" href="/assets/img/logo-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/img/logo-180x180.png" />
+    <meta
+      name="msapplication-TileImage"
+      content="/assets/img/logo-270x270.png"
+    />
+  </head>
+  <body class="cols-2">
+    {% include "header.njk" %}
+    <section class="{{ wrapperClass or 'content-wrapper cf' }}">
+      <article class="{{ articleClass or 'content cf' }}">
+        {{ content | safe }}
+      </article>
+      {% include "sidebar.njk" %}
+    </section>
+    <section class="clear"></section>
+    {% include "footer.njk" %}
+    <script src="/assets/js/nav.js"></script>
+  </body>
 </html>

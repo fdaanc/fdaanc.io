@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Archive – 复旦大学北加州校友会
+description: 复旦大学北加州校友会历年文章列表。All posts by year.
+permalink: /archive/
+isArchive: true
+wrapperClass: content-wrapper cf
+articleClass: content
+eleventyExcludeFromCollections: true
+---
+
+<header><h1 class="page-title">Archive</h1></header>
+<div class="sds-sitemap sitemap">
+  {%- for g in collections.posts | groupByYear %}
+  <div class="sitemap-post-type-list sitemap-post-list post-type-list">
+    <h2>{{ g.year }}</h2>
+    <ul>
+      {%- for p in g.posts %}
+      <li><a href="{{ p.url }}">{{ p.data.title | safe }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</div>
