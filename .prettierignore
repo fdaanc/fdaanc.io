@@ -4,3 +4,6 @@ content/posts/**/*.html
 # Build output and dependencies
 _site/
 node_modules/
+
+# XML declaration must be the first byte of the output; prettier adds a blank line after front matter.
+content/sitemap.njk
