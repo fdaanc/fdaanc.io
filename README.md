@@ -64,7 +64,7 @@ npm run check      # link check (also run in CI)
 | `content/bylaw/index.njk`                          | Bylaw tab: embeds the PDF named by `file:` in its front matter                    |
 | `assets/*.pdf`                                     | The PDF shown on the Bylaw tab                                                    |
 | `content/index.njk`                                | Home page and `/page/N/` (5 posts per page)                                       |
-| `content/archive.njk`                              | All posts by year, linked from the nav                                            |
+| `content/about.njk`                                | About tab: logo and a short description                                           |
 | `content/404.njk`, `content/redirects.njk`         | Not-found page; redirect pages for retired URLs                                   |
 | `_data/site.yml`                                   | Site title, slogan and sidebar (sponsors, WeChat ID, subscribe links)             |
 | `_data/redirects.js`                               | Retired URL → new URL                                                             |
