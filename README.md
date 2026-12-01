@@ -39,6 +39,13 @@ Open the post's folder, click **Add file → Upload files**, and drop the file i
 
 Formatting reference: `**bold**`, `- list item`, `[link text](https://example.com)`, `## Heading`.
 
+**Replace the Bylaw tab file**
+
+The Bylaw tab shows one PDF. It must be a PDF: browsers can't display a `.docx` inline, so convert it first.
+
+1. Add the new PDF to [`assets`](assets) and delete the old one.
+2. In [`content/bylaw/index.njk`](content/bylaw/index.njk), set `file:` to the new file name.
+
 ## For developers
 
 ```sh
@@ -54,6 +61,8 @@ npm run check      # link check (also run in CI)
 | Path                                               | What it is                                                                        |
 | -------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `content/posts/<date>-<name>/`                     | One post: `index.md` (older migrated posts use `index.html`) plus its attachments |
+| `content/bylaw/index.njk`                          | Bylaw tab: embeds the PDF named by `file:` in its front matter                    |
+| `assets/*.pdf`                                     | The PDF shown on the Bylaw tab                                                    |
 | `content/index.njk`                                | Home page and `/page/N/` (5 posts per page)                                       |
 | `content/404.njk`, `content/redirects.njk`         | Not-found page; redirect pages for retired URLs                                   |
 | `_data/site.yml`                                   | Site title, slogan and sidebar (sponsors, WeChat ID, subscribe links)             |
